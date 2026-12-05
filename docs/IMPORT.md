@@ -2,7 +2,7 @@
 
 Wzór z przykładowymi (zmyślonymi) wierszami: `docs/cruxlog-wzor.csv`. Aplikacja wysyła też wzór w Excelu (ekran „Import z Excela”, `app/import-help.tsx`, `src/domain/importTemplate.ts`): nagłówki w języku aplikacji, dwa przykładowe wiersze i druga zakładka z opisem kolumn. Kod: `src/domain/flatImport.ts` (kolumny), `src/domain/importPlan.ts` (sprawdzanie), `src/db/imports.ts` (zapis).
 
-Jeden plik CSV (UTF-8, separator średnik), **jeden wiersz = jedna droga**. Kolejność kolumn dowolna, aplikacja szuka ich po nazwach nagłówków. Kolumny, których nie zna, pomija. Wielkość liter i polskie znaki w nagłówkach nie mają znaczenia (`Skala` = `Skała`).
+Jeden plik Excela (.xlsx, wczytywana jest pierwsza zakładka z tymi nagłówkami, `src/domain/xlsxRead.ts`) albo CSV (UTF-8, separator średnik, przecinek lub tabulator), **jeden wiersz = jedna droga**. Kolejność kolumn dowolna, aplikacja szuka ich po nazwach nagłówków. Kolumny, których nie zna, pomija. Wielkość liter i polskie znaki w nagłówkach nie mają znaczenia (`Skala` = `Skała`).
 
 ## Kolumny obowiązkowe
 

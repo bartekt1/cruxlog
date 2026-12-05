@@ -458,8 +458,8 @@ Go through everything once, watching for the app closing by itself or something 
 4. Settings: the first row "Jak zacząć" opens the guide again.
 5. Journal on a phone with no crags: "Brak przejść" with "Pobierz paczkę skał", "Wczytaj z Excela" and "Jak zacząć? Pokaż przewodnik". With crags but no ascents: the plain hint only. Skały with no crags: "Pobierz paczkę skał" and "Wczytaj z Excela".
 6. Import help (Settings › Skały i drogi › "Jak przygotować plik?"): "Wyślij wzór pliku" shares cruxlog-wzor.xlsx. Open it in Google Sheets: sheet "Drogi" with rust headers (required) and beige ones (extra), two example rows; sheet "Jak wypełnić" describes each column.
-7. Save the template as CSV (Sheets: Plik › Pobierz › CSV; Excel: CSV UTF-8) and import it with "Wybierz plik CSV": 1 crag, 2 routes, the crag on the map. Remove them afterwards (Settings › remove imported).
-8. Pick the .xlsx itself instead of the CSV: a message says it is an Excel file and how to save it as CSV.
+7. Fill in the template in Google Sheets or Excel and import the .xlsx itself with "Wybierz plik (Excel lub CSV)": 1 crag, 2 routes, the crag on the map (the help sheet "Jak wypełnić" is skipped). Remove them afterwards (Settings › remove imported). The same file saved as CSV imports the same.
+8. Google Sheets on the phone: Plik › Pobierz › Microsoft Excel (.xlsx), then import it. An old .xls or an .ods: a message says to save it as .xlsx or CSV.
 9. English: the template has English headers (Region, Area, Crag, Name, Grade…) and imports the same way. Dark theme: slides and drawings readable.
 
 ## 7. Robustness
