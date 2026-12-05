@@ -241,3 +241,10 @@ export async function deleteMine(db: SQLiteDatabase, cragIds: string[], routeIds
     await deleteEmptyAreaBranches(db, areaIds, t);
   });
 }
+
+/** How many crags and ascents the phone has: the first-start guide and the empty screens offer packs and import when there are none. */
+export async function dataCounts(db: SQLiteDatabase): Promise<{ crags: number; ascents: number }> {
+  const row = await db.getFirstAsync<{ crags: number; ascents: number }>(
+    `SELECT (SELECT COUNT(*) FROM crag WHERE deleted_at IS NULL) AS crags, (SELECT COUNT(*) FROM ascent WHERE deleted_at IS NULL) AS ascents`);
+  return { crags: row?.crags ?? 0, ascents: row?.ascents ?? 0 };
+}

@@ -17,6 +17,7 @@ type SettingsState = Settings & {
   setShareEdits: (on: boolean) => void;
   setShareNoticeShown: () => void;
   setDeviceCode: (code: string) => void;
+  setWelcomeShown: () => void;
   setLastBackupAt: (t: number) => void;
   setBackupDir: (uri: string | null, name?: string) => void;
   /** Records a try: ok = it worked (error ''), else the reason. */
@@ -37,10 +38,10 @@ function load(): Settings {
 export const useSettings = create<SettingsState>((set, get) => {
   const save = (patch: Partial<Settings>) => {
     set(patch);
-    const { language, routeSystem, themeMode, mapBase, lastBackupAt, backupDir, backupDirName, autoBackupAt, autoBackupTryAt, autoBackupError, photosSyncedAt, cardStyle, photoFit, skippedUpdate, shareEdits, shareNoticeShown, deviceCode } = get();
+    const { language, routeSystem, themeMode, mapBase, lastBackupAt, backupDir, backupDirName, autoBackupAt, autoBackupTryAt, autoBackupError, photosSyncedAt, cardStyle, photoFit, skippedUpdate, shareEdits, shareNoticeShown, deviceCode, welcomeShown } = get();
     try {
       Storage.setItemSync(KEY, JSON.stringify({
-        language, routeSystem, themeMode, mapBase, lastBackupAt, backupDir, backupDirName, autoBackupAt, autoBackupTryAt, autoBackupError, photosSyncedAt, cardStyle, photoFit, skippedUpdate, shareEdits, shareNoticeShown, deviceCode,
+        language, routeSystem, themeMode, mapBase, lastBackupAt, backupDir, backupDirName, autoBackupAt, autoBackupTryAt, autoBackupError, photosSyncedAt, cardStyle, photoFit, skippedUpdate, shareEdits, shareNoticeShown, deviceCode, welcomeShown,
       }));
     } catch {
       // Keep the in-memory value; it will be saved on the next change.
@@ -58,6 +59,7 @@ export const useSettings = create<SettingsState>((set, get) => {
     setShareEdits: (shareEdits) => save({ shareEdits }),
     setShareNoticeShown: () => save({ shareNoticeShown: true }),
     setDeviceCode: (deviceCode) => save({ deviceCode }),
+    setWelcomeShown: () => save({ welcomeShown: true }),
     setLastBackupAt: (lastBackupAt) => save({ lastBackupAt }),
     // A new folder starts afresh: no earlier copy counts for it.
     setBackupDir: (backupDir, backupDirName = '') => {

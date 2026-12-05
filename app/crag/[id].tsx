@@ -13,7 +13,6 @@ import { F } from '../../src/ui/fonts';
 import { Button, EmptyState, Field, GradeBadge, LinkButton, Loading, Screen, Label } from '../../src/ui/kit';
 import { matches, sameName } from '../../src/domain/text';
 import { MenuButton } from '../../src/ui/Menu';
-import { pro } from '../../src/pro';
 import { useLocation } from '../../src/ui/useLocation';
 import { distanceM, formatDistance, isLatLng } from '../../src/domain/geo';
 import { Ionicons } from '@expo/vector-icons';
@@ -23,6 +22,7 @@ import { navigateTo } from '../../src/ui/navigate';
 import { addPhotosTo } from '../../src/ui/photos';
 import { useSettings } from '../../src/ui/settingsStore';
 import { useTheme } from '../../src/ui/theme';
+import { CragWeather } from '../../src/ui/CragWeather';
 import { errorMessage } from '../../src/ui/errors';
 import { GroupedRow, routeFacts } from '../../src/ui/rows';
 
@@ -104,7 +104,7 @@ export default function CragScreen() {
                 <MenuButton size={26} label={crag.name} items={[
                   { icon: 'create-outline', label: t('edit.editCrag'), onPress: () => router.push({ pathname: '/crag/edit', params: { id: crag.id } }) },
                   // Trips are Pro (src/pro).
-                  ...(pro.has('trips') ? [{ icon: 'calendar-outline' as const, label: t('trip.planHere'), onPress: () => router.push({ pathname: '/trip/edit', params: { cragId: crag.id } }) }] : []),
+                  { icon: 'calendar-outline' as const, label: t('trip.planHere'), onPress: () => router.push({ pathname: '/trip/edit', params: { cragId: crag.id } }) },
                   { icon: 'add-circle-outline', label: t('edit.addSectorItem'), onPress: () => router.push({ pathname: '/sector/new', params: { cragId: crag.id } }) },
                 ]} />
               </View>
@@ -140,6 +140,7 @@ export default function CragScreen() {
               )}
               {crag.description ? <Text style={{ color: th.ink }}>{crag.description}</Text> : null}
               {crag.approach ? <Text style={{ color: th.muted }}>{t('crags.approach')}: {crag.approach}</Text> : null}
+              <CragWeather lat={crag.lat} lng={crag.lng} />
               <Label style={{ marginTop: 8, marginBottom: 0 }}>{t('photos.cragTitle')}</Label>
               <PhotoSection owner="crag" ids={cragPhotos.map((p) => p.id)} busy={photoBusy === `crag:${crag.id}`}
                 onAdd={() => addPhotoTo('crag', crag.id, cragPhotos.length)} onOpen={(i) => openPhotos('crag', crag.id, i)} />

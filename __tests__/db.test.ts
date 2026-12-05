@@ -7,7 +7,7 @@ import {
   addAscent, addGoal, addUserRoute, saveAscent, installPack, listInstalledPacks, removePack, saveTrip, getTrip, listTrips, deleteTrip, tripRoutesOn, listAscentsBetween, applyImport, cragUsage, deleteAscent, deleteCrag, deleteGoal, deleteArea, deleteRoute, deleteSector,
   getAscent, listMergedPackCrags, listAscentsForExport, listChecklist, addChecklistItems, setChecklistDone, resetChecklist, deleteChecklistItem, getCrag, getArea, getRoute, getSector, listAscents, listCragRoutes, listCrags, listGoals, listAreas, listSectorNames, addArea, areaIdFor,
   renameArea, renameSector, routeUsage, countOutbox, deleteOutbox, listOutbox, reportDeletion, listMyCrags, listMyRoutes, deleteMine, listEmptyAreas, saveCrag, searchRoutes, sectorUsage, setGoalDone, updateAscent, updateRoute, type NewRoute, type RouteFilter,
-  listCragChoices, listPartners, applyCragPositions, addRouteGoal, routeGoalKinds, addPhotos, listPhotos, listPhotosOf, removePhotos, activePhotos, latestPhotoChange, getPhoto, listTopoLines, topoRoutes, saveTopoLine, deleteTopoLine, routeTopos, setCragLocation, listRouteAscents, recentRoutes, listSectors, addSector, createRoute, importedUsage, removeImported, findRoutes, getGoal, updateGoal, routeGoals,
+  dataCounts, listCragChoices, listPartners, applyCragPositions, addRouteGoal, routeGoalKinds, addPhotos, listPhotos, listPhotosOf, removePhotos, activePhotos, latestPhotoChange, getPhoto, listTopoLines, topoRoutes, saveTopoLine, deleteTopoLine, routeTopos, setCragLocation, listRouteAscents, recentRoutes, listSectors, addSector, createRoute, importedUsage, removeImported, findRoutes, getGoal, updateGoal, routeGoals,
 } from '../src/db/repo';
 import { descendantIds } from '../src/domain/areas';
 import { packRepairOrder } from '../src/domain/packs';
@@ -198,6 +198,12 @@ describe('repo', () => {
     expect(await count(db, 'crag')).toBe(first.crags);
     expect(await count(db, 'route')).toBe(first.routes);
     expect(first).toEqual({ crags: 1, sectors: 1, routes: 2, taken: 0 });
+  });
+  it('counts crags and ascents for the first start', async () => {
+    const db = await freshDb();
+    expect(await dataCounts(db)).toEqual({ crags: 0, ascents: 0 });
+    await applyImport(db, samples());
+    expect(await dataCounts(db)).toEqual({ crags: 1, ascents: 0 });
   });
 });
 

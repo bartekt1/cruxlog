@@ -26,9 +26,11 @@ export type Settings = {
   shareNoticeShown: boolean;
   /** This installation's random code in the sheet ('' until the first sending). */
   deviceCode: string;
+  /** Whether the first-start guide was shown, or not needed because the phone already had data. */
+  welcomeShown: boolean;
 };
 
-export const DEFAULT_SETTINGS: Settings = { language: null, routeSystem: 'kr', themeMode: 'system', mapBase: 'standard', lastBackupAt: null, backupDir: null, backupDirName: '', autoBackupAt: null, autoBackupTryAt: null, autoBackupError: '', photosSyncedAt: null, cardStyle: 'guide', photoFit: 'whole', skippedUpdate: null, shareEdits: true, shareNoticeShown: false, deviceCode: '' };
+export const DEFAULT_SETTINGS: Settings = { language: null, routeSystem: 'kr', themeMode: 'system', mapBase: 'standard', lastBackupAt: null, backupDir: null, backupDirName: '', autoBackupAt: null, autoBackupTryAt: null, autoBackupError: '', photosSyncedAt: null, cardStyle: 'guide', photoFit: 'whole', skippedUpdate: null, shareEdits: true, shareNoticeShown: false, deviceCode: '', welcomeShown: false };
 
 /** Turns stored JSON (possibly old, partial or corrupt) into valid settings. */
 export function parseSettings(raw: string | null): Settings {
@@ -58,6 +60,7 @@ export function parseSettings(raw: string | null): Settings {
     shareEdits: typeof data.shareEdits === 'boolean' ? data.shareEdits : DEFAULT_SETTINGS.shareEdits,
     shareNoticeShown: data.shareNoticeShown === true,
     deviceCode: typeof data.deviceCode === 'string' && /^[a-z0-9]{4,12}$/.test(data.deviceCode) ? data.deviceCode : '',
+    welcomeShown: data.welcomeShown === true,
   };
 }
 

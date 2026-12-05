@@ -88,12 +88,14 @@ export function LinkButton({ label, onPress }: { label: string; onPress: () => v
   );
 }
 
-export function EmptyState({ title, hint }: { title: string; hint?: string }) {
+/** What an empty list is for and how to start; `children` are buttons to start with. */
+export function EmptyState({ title, hint, children }: { title: string; hint?: string; children?: ReactNode }) {
   const t = useTheme();
   return (
     <View style={{ paddingVertical: 32, alignItems: 'center', gap: 6 }}>
       <Text style={{ color: t.ink, fontSize: 20, fontFamily: F.cond, textTransform: 'uppercase', letterSpacing: 0.5, textAlign: 'center' }}>{title}</Text>
       {hint ? <Text style={{ color: t.muted, textAlign: 'center' }}>{hint}</Text> : null}
+      {children ? <View style={{ alignSelf: 'stretch', marginTop: 4 }}>{children}</View> : null}
     </View>
   );
 }

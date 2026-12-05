@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { listAreas, listCrags, type AreaRow, type CragRow } from '../../src/db/repo';
 import { childrenOf, cragCounts, pathLabels } from '../../src/domain/areas';
-import { Chip, EmptyState, LinkButton, Label } from '../../src/ui/kit';
+import { Button, Chip, EmptyState, LinkButton, Label } from '../../src/ui/kit';
+import { CtaButton } from '../../src/ui/rows';
 import { CragMap } from '../../src/ui/CragMap';
 import { useLocation } from '../../src/ui/useLocation';
 import { formatDistance, isLatLng, nearest } from '../../src/domain/geo';
@@ -21,6 +22,7 @@ export default function Crags() {
   const { t, i18n } = useTranslation();
   const th = useTheme();
   const [crags, setCrags] = useState<CragRow[]>([]);
+  const [loaded, setLoaded] = useState(false);
   const [areas, setAreas] = useState<AreaRow[]>([]);
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState<'list' | 'map'>('list');
@@ -41,7 +43,7 @@ export default function Crags() {
     });
   }, [navigation, router, t]);
   useFocusEffect(useCallback(() => {
-    listCrags(db).then(setCrags);
+    listCrags(db).then((c) => { setCrags(c); setLoaded(true); });
     listAreas(db).then(setAreas);
   }, [db]));
 
@@ -79,7 +81,12 @@ export default function Crags() {
         <PlaceSearch query={query} areas={areas} crags={crags} areaIds={null} path={path} areaPath={areaPath} onOpenCrag={openCrag} />
       ) : (
         <>
-          {!crags.length && !regions.length ? <EmptyState title={t('crags.empty')} hint={t('crags.emptyHint')} /> : null}
+          {loaded && !crags.length && !regions.length ? (
+            <EmptyState title={t('crags.empty')} hint={t('crags.emptyHint')}>
+              <CtaButton label={t('welcome.getPacks')} onPress={() => router.push('/packs')} />
+              <Button label={t('welcome.fromExcel')} variant="plain" onPress={() => router.push('/import-help')} />
+            </EmptyState>
+          ) : null}
           {near.length ? (
             <>
               <Label>{t('map.nearby')}</Label>

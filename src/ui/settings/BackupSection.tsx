@@ -14,9 +14,8 @@ import { AppError } from '../../domain/errors';
 import { backupStatus } from '../../domain/history';
 import { ASCENT_STYLES } from '../../domain/grades';
 import { JOURNAL_COLUMNS, journalXlsx } from '../../domain/journalExport';
-
-const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 import { formatBytes } from '../../domain/photos';
+import { XLSX_MIME } from '../../domain/xlsx';
 import { backupNow, listBackups, restoreBackup, scanFolder, withBackupLock, type FolderBackup } from '../autoBackup';
 import { pickBackupFolder, testBackupFolder } from '../backupFolder';
 import { restorePhotosInBackground, usePhotoRestore } from '../photoRestore';
@@ -32,7 +31,7 @@ import { useTheme } from '../theme';
 import type { Run } from './run';
 
 /** Settings › backups: when the last one was made, the automatic copy to a folder with its list and restore, and the manual file. */
-export function BackupSection({ run, busy }: { run: Run; busy: boolean }) {
+export function BackupSection({ run, busy, open }: { run: Run; busy: boolean; open?: boolean }) {
   const db = useSQLiteContext();
   const { t, i18n } = useTranslation();
   const th = useTheme();
@@ -80,7 +79,7 @@ export function BackupSection({ run, busy }: { run: Run; busy: boolean }) {
     file.create();
     file.write(bytes);
     hideBusy(); // the share sheet comes next
-    await Sharing.shareAsync(file.uri, { mimeType: XLSX_TYPE, dialogTitle: t('settings.journalExport') });
+    await Sharing.shareAsync(file.uri, { mimeType: XLSX_MIME, dialogTitle: t('settings.journalExport') });
   }, t('busy.preparingFile'));
 
   // Picks the folder for automatic backups and proves it can be written to before remembering it.
@@ -150,7 +149,7 @@ export function BackupSection({ run, busy }: { run: Run; busy: boolean }) {
   });
 
   return (
-    <FoldSection title={t('settings.backup')} warn={backup.due}
+    <FoldSection title={t('settings.backup')} warn={backup.due} initialOpen={open}
       summary={backup.days == null ? t('settings.lastBackupNever') : backup.days === 0 ? t('settings.lastBackupToday') : t('settings.lastBackupDays', { n: backup.days })}>
       <Label>{t('settings.autoBackup')}</Label>
       <MoreText short={t('settings.autoBackupShort')} long={t('settings.autoBackupHelp')} />

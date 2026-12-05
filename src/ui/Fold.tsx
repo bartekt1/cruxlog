@@ -8,9 +8,9 @@ import { Text } from './Text';
 import { useTheme } from './theme';
 
 /** A settings section that folds: closed it shows its title and one line of state (`summary`), tapped it opens. */
-export function FoldSection({ title, summary, warn, children }: { title: string; summary: string; warn?: boolean; children: ReactNode }) {
+export function FoldSection({ title, summary, warn, initialOpen, children }: { title: string; summary: string; warn?: boolean; initialOpen?: boolean; children: ReactNode }) {
   const th = useTheme();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(!!initialOpen);
   return (
     <View style={{ marginTop: 12, backgroundColor: th.surface, borderWidth: 1, borderColor: th.line, borderRadius: 14 }}>
       <Pressable onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }}

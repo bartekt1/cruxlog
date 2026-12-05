@@ -58,6 +58,8 @@ export default function RootLayout() {
         <Stack.Screen name="mine" options={{ title: t('mine.title') }} />
         <Stack.Screen name="pro" options={{ title: t('pro.title') }} />
         <Stack.Screen name="packs" options={{ title: t('packs.title') }} />
+        <Stack.Screen name="welcome" options={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor: th.bg } }} />
+        <Stack.Screen name="import-help" options={{ title: t('importHelp.title') }} />
       </Stack>
     </SQLiteProvider>
   );

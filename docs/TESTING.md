@@ -363,15 +363,14 @@ Since the automatic backup (§6a) these buttons are under Settings › "Other wa
 2. After the new sheet script is deployed (Zarządzaj wdrożeniami › Nowa wersja): edit a route in the app, then "Wyślij teraz" in Settings. The row appears in the sheet.
 3. Opening the script address in a browser still shows `{"ok":true,"app":"cruxlog-propozycje"}`.
 
-## 6u. Free version without Pro features
+## 6u. Everything in the app, no Pro
 
-1. Progress: the season's tiles and "the hardest by month" only, with no year arrows. Below them is a "PRO" card "Więcej statystyk w Cruxlog Pro"; tapping it opens the Cruxlog Pro screen ("Wkrótce w wersji z Google Play").
-2. Plans: no trips. A "PRO" card "Wyprawy w Cruxlog Pro" sits above the goals. Goals work as before. Existing trips stay in the data and in backups, only hidden.
-3. Crag screen › "⋯": no "Zaplanuj wyprawę". In the ascent form there are no routes proposed from a trip.
-4. Map: the "Turystyczna" button has a PRO mark and opens the Pro screen; the map stays standard (also after the update, if the hiking map was chosen before).
-5. Share an ascent: "Przewodnik" can be chosen; the other 6 looks are chips with PRO that open the Pro screen. A look chosen before the update falls back to "Przewodnik".
-6. Share the year: this season only (no year chips), no partners switch, "Noc" with PRO. Share the day and goals: "Noc" with PRO.
-7. Backup and restore still work, including a backup with trips.
+1. Progress: the season's tiles, year arrows to earlier seasons, and below them the pyramid, grade by year, styles, activity calendar, top crags and partners. No "PRO" card anywhere.
+2. Plans: trips at the top (new trip, list, invitation and summary cards), then the packing list and goals.
+3. Crag screen › "⋯": "Zaplanuj wyprawę tutaj" is there.
+4. Map: the "Turystyczna" button switches to the hiking map and back; no PRO mark.
+5. Share an ascent, a day, the season and goals: all looks (Przewodnik, Pełna, Polaroid, Plakat, Bilet, Noc, Topo) can be chosen; no PRO chips.
+6. Nothing leads to a "Cruxlog Pro" screen.
 
 ## 6v. Device code in Settings
 
@@ -433,6 +432,35 @@ Go through everything once, watching for the app closing by itself or something 
 6. Progress and Plans; packing list. 7. Share an ascent card, a day card and the trip invitation (DEV build): the picture is sharp and complete.
 8. Backup now, show copies, restore. 9. Packs list; Excel export. 10. Send proposals. 11. Language and theme switch; date picker on a new ascent.
 12. Close the app fully and reopen: everything is kept.
+
+## 6ze. Weather on the crag screen
+
+1. Open a crag with a position: under its description a "Pogoda" card shows a few days (weekday, icon, high and low temperature, rain when there is some, wind) and "Prognoza z <time> · Dane: MET Norway".
+2. Open it again within an hour: the same forecast at once (from the phone, the time unchanged).
+3. Airplane mode, open a crag seen before: the last forecast with "bez internetu"; a crag never seen: "Nie udało się pobrać prognozy".
+4. A crag without a position: no weather card.
+5. TalkBack reads each day as one sentence (day, temperatures, rain, wind).
+
+## 6zf. More card looks for the day, trip, season and goals
+
+1. Journal › share a day with a photo: looks Przewodnik, Pełny kadr, Polaroid, Bilet, Noc. A day without photos: no Pełny kadr or Polaroid.
+2. Pełny kadr: the day's first photo fills the card, the routes (up to 4, then "i jeszcze N") on a dark strip. Polaroid: the photo turned on paper, the hardest grade stamped. "Wyślij obrazek" waits until the photo is drawn.
+3. Bilet (day): the number of sends big on dark, the crag, then boxes (attempts, hardest, date) and up to 3 routes.
+4. Trip invitation and summary: looks Przewodnik, Bilet, Noc. Invitation ticket: the trip's name big, boxes Kiedy, Skały, Dróg, up to 4 proposed routes.
+5. Season and goals: looks Przewodnik, Plakat, Noc. Season poster: sends huge, then days, hardest and crags, the pyramid. Goals poster: "3/4 zrobione" and each goal with its bar.
+6. The picture sent has the same shape as the preview (no cut-off footer) in every look.
+
+## 6zg. First-start guide, spreadsheet import help, empty screens
+
+1. Fresh install (or Settings › Aplikacje › Cruxlog › clear data): the guide opens by itself. Six slides, swiped or with "Dalej"; the dots show the slide; "Pomiń" closes it.
+2. Slide 2 "Wybierz paczki" opens the packs; back returns to the guide. Slide 4 "Jak przygotować plik?" opens the import help; back returns. Slide 6 "Ustaw kopię" opens Settings with the backup section open; "Zaczynam" closes the guide.
+3. Close the app on slide 3 and open it again: the guide does not come back. A phone that already had crags or ascents (an update) never shows it by itself.
+4. Settings: the first row "Jak zacząć" opens the guide again.
+5. Journal on a phone with no crags: "Brak przejść" with "Pobierz paczkę skał", "Wczytaj z Excela" and "Jak zacząć? Pokaż przewodnik". With crags but no ascents: the plain hint only. Skały with no crags: "Pobierz paczkę skał" and "Wczytaj z Excela".
+6. Import help (Settings › Skały i drogi › "Jak przygotować plik?"): "Wyślij wzór pliku" shares cruxlog-wzor.xlsx. Open it in Google Sheets: sheet "Drogi" with rust headers (required) and beige ones (extra), two example rows; sheet "Jak wypełnić" describes each column.
+7. Fill in the template in Google Sheets or Excel and import the .xlsx itself with "Wybierz plik (Excel lub CSV)": 1 crag, 2 routes, the crag on the map (the help sheet "Jak wypełnić" is skipped). Remove them afterwards (Settings › remove imported). The same file saved as CSV imports the same.
+8. Google Sheets on the phone: Plik › Pobierz › Microsoft Excel (.xlsx), then import it. An old .xls or an .ods: a message says to save it as .xlsx or CSV.
+9. English: the template has English headers (Region, Area, Crag, Name, Grade…) and imports the same way. Dark theme: slides and drawings readable.
 
 ## 7. Robustness
 1. Change the language and the route grade system, close the app completely (swipe away) and reopen it. Expected: all data is still there, and the language and grade system are the ones you chose.
