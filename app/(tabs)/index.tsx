@@ -1,11 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, SectionList, View } from 'react-native';
 import { Text } from '../../src/ui/Text';
-import { listAscents, type AscentRow } from '../../src/db/repo';
+import { dataCounts, listAscents, type AscentRow } from '../../src/db/repo';
 import { formatDay, isoDate, relativeDay } from '../../src/domain/dates';
 import { feltGrade, formatGrade, routeGrade, type AscentStyle } from '../../src/domain/grades';
 import { backupStatus } from '../../src/domain/history';
@@ -13,20 +13,34 @@ import { PhotoBadge } from '../../src/ui/PhotoViews';
 import { yearStats } from '../../src/domain/stats';
 import { Contours } from '../../src/ui/Contours';
 import { F } from '../../src/ui/fonts';
-import { EmptyState, GradeBadge, HIT, Screen, StatTile, Label } from '../../src/ui/kit';
+import { Button, EmptyState, GradeBadge, HIT, LinkButton, Screen, StatTile, Label } from '../../src/ui/kit';
 import { useSettings } from '../../src/ui/settingsStore';
 import { useTheme } from '../../src/ui/theme';
-import { GroupedRow } from '../../src/ui/rows';
+import { CtaButton, GroupedRow } from '../../src/ui/rows';
 
 export default function Journal() {
   const db = useSQLiteContext();
   const router = useRouter();
   const { t, i18n } = useTranslation();
   const th = useTheme();
-  const { routeSystem, lastBackupAt } = useSettings();
+  const { routeSystem, lastBackupAt, welcomeShown, setWelcomeShown } = useSettings();
   const [rows, setRows] = useState<AscentRow[]>([]);
 
-  useFocusEffect(useCallback(() => { listAscents(db).then(setRows); }, [db]));
+  // Null until known; with no crags the empty journal offers packs and import first.
+  const [counts, setCounts] = useState<{ crags: number; ascents: number } | null>(null);
+
+  useFocusEffect(useCallback(() => {
+    listAscents(db).then(setRows);
+    dataCounts(db).then(setCounts);
+  }, [db]));
+
+  // The first-start guide, once, on a phone with nothing in it yet; a phone that already has data never needs it.
+  const welcomeOpened = useRef(false);
+  useEffect(() => {
+    if (welcomeShown || !counts || welcomeOpened.current) return;
+    if (counts.crags || counts.ascents) setWelcomeShown();
+    else { welcomeOpened.current = true; router.push('/welcome'); }
+  }, [counts, welcomeShown, setWelcomeShown, router]);
 
   const sections = useMemo(() => {
     const byDay = new Map<string, AscentRow[]>();
@@ -80,7 +94,13 @@ export default function Journal() {
             </Pressable>
           ) : null}
         </>}
-        ListEmptyComponent={<EmptyState title={t('journal.empty')} hint={t('journal.emptyHint')} />}
+        ListEmptyComponent={!counts ? undefined : counts.crags ? <EmptyState title={t('journal.empty')} hint={t('journal.emptyHint')} /> : (
+          <EmptyState title={t('journal.empty')} hint={t('welcome.journalEmptyHint')}>
+            <CtaButton label={t('welcome.getPacks')} onPress={() => router.push('/packs')} />
+            <Button label={t('welcome.fromExcel')} variant="plain" onPress={() => router.push('/import-help')} />
+            <View style={{ alignItems: 'center', marginTop: 8 }}><LinkButton label={t('welcome.showGuide')} onPress={() => router.push('/welcome')} /></View>
+          </EmptyState>
+        )}
         stickySectionHeadersEnabled={false}
         renderSectionHeader={({ section }) => (
           <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>

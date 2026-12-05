@@ -1,5 +1,5 @@
 import { detectFormat, missingColumns, parseFlatCsv, planFromFlatRows } from '../src/domain/flatImport';
-import { MissingColumnsError, planFromFiles, UnknownFileError } from '../src/domain/importPlan';
+import { MissingColumnsError, planFromFiles, SpreadsheetFileError, UnknownFileError } from '../src/domain/importPlan';
 
 const head = 'region;area;crag;sector;name;grade\n';
 const krowia = `${head}Czarnorzeki;Kamieniec;Krowia;Zachód;Rysa;VI.1\nCzarnorzeki;Kamieniec;Krowia;Zachód;Filar;VI.2\n`;
@@ -25,6 +25,8 @@ describe('planFromFiles', () => {
   });
   it('rejects a file it does not recognise, and a positions file', () => {
     expect(() => planFromFiles({ 'x.csv': 'a;b;c\n1;2;3\n' })).toThrow(UnknownFileError);
+    expect(() => planFromFiles({ 'drogi.xlsx': 'PK\u0003\u0004\u0014\u0000rest' })).toThrow(SpreadsheetFileError);
+    expect(() => planFromFiles({ 'drogi.xls': '\ufffd\ufffd\u0011\ufffd\ufffd' })).toThrow(SpreadsheetFileError);
     expect(() => planFromFiles({ 'pos.csv': 'crag;lat;lng\nKrowia;49.7;21.8\n' })).toThrow(UnknownFileError);
   });
   it('says which required columns are missing', () => {

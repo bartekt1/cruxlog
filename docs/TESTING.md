@@ -450,6 +450,18 @@ Go through everything once, watching for the app closing by itself or something 
 5. Season and goals: looks Przewodnik, Plakat, Noc. Season poster: sends huge, then days, hardest and crags, the pyramid. Goals poster: "3/4 zrobione" and each goal with its bar.
 6. The picture sent has the same shape as the preview (no cut-off footer) in every look.
 
+## 6zg. First-start guide, spreadsheet import help, empty screens
+
+1. Fresh install (or Settings › Aplikacje › Cruxlog › clear data): the guide opens by itself. Six slides, swiped or with "Dalej"; the dots show the slide; "Pomiń" closes it.
+2. Slide 2 "Wybierz paczki" opens the packs; back returns to the guide. Slide 4 "Jak przygotować plik?" opens the import help; back returns. Slide 6 "Ustaw kopię" opens Settings with the backup section open; "Zaczynam" closes the guide.
+3. Close the app on slide 3 and open it again: the guide does not come back. A phone that already had crags or ascents (an update) never shows it by itself.
+4. Settings: the first row "Jak zacząć" opens the guide again.
+5. Journal on a phone with no crags: "Brak przejść" with "Pobierz paczkę skał", "Wczytaj z Excela" and "Jak zacząć? Pokaż przewodnik". With crags but no ascents: the plain hint only. Skały with no crags: "Pobierz paczkę skał" and "Wczytaj z Excela".
+6. Import help (Settings › Skały i drogi › "Jak przygotować plik?"): "Wyślij wzór pliku" shares cruxlog-wzor.xlsx. Open it in Google Sheets: sheet "Drogi" with rust headers (required) and beige ones (extra), two example rows; sheet "Jak wypełnić" describes each column.
+7. Save the template as CSV (Sheets: Plik › Pobierz › CSV; Excel: CSV UTF-8) and import it with "Wybierz plik CSV": 1 crag, 2 routes, the crag on the map. Remove them afterwards (Settings › remove imported).
+8. Pick the .xlsx itself instead of the CSV: a message says it is an Excel file and how to save it as CSV.
+9. English: the template has English headers (Region, Area, Crag, Name, Grade…) and imports the same way. Dark theme: slides and drawings readable.
+
 ## 7. Robustness
 1. Change the language and the route grade system, close the app completely (swipe away) and reopen it. Expected: all data is still there, and the language and grade system are the ones you chose.
 2. Rotate the phone, switch to dark mode and back. Expected: readable text and no layout breaks.
