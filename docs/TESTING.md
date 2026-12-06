@@ -462,6 +462,17 @@ Go through everything once, watching for the app closing by itself or something 
 8. Google Sheets on the phone: Plik › Pobierz › Microsoft Excel (.xlsx), then import it. An old .xls or an .ods: a message says to save it as .xlsx or CSV.
 9. English: the template has English headers (Region, Area, Crag, Name, Grade…) and imports the same way. Dark theme: slides and drawings readable.
 
+## 6zh. New name: CragNote
+Install the CragNote build over the installed Cruxlog (same Google Play app, no uninstall).
+1. Expected: the app keeps all ascents, crags, photos and settings; the backup folder and automatic backup still work.
+2. The launcher shows "CragNote" with the carabiner icon without lettering. With themed icons on (Android 13+), the icon shows the carabiner only.
+3. Welcome guide (Settings › Getting started): the first slide says "Welcome to CragNote" (PL: "Witaj w CragNote").
+4. Share a day card, the season stats and the goals card: the small app name on the card and in the shared text is "CragNote".
+5. Settings › Logbook to Excel: the file is named cragnote-logbook (PL: cragnote-dziennik). Import help › send the template: cragnote-template (PL: cragnote-wzor).
+6. Settings › Backup › restore an older backup made by Cruxlog: it restores (the backup format did not change).
+7. Settings › Shared crag base: the contact address is kontakt@cragnote.app. Send a test email to it: it arrives in the owner's mailbox.
+8. Crag screen › Weather: the forecast still loads.
+
 ## 7. Robustness
 1. Change the language and the route grade system, close the app completely (swipe away) and reopen it. Expected: all data is still there, and the language and grade system are the ones you chose.
 2. Rotate the phone, switch to dark mode and back. Expected: readable text and no layout breaks.

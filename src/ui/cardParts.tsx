@@ -40,7 +40,7 @@ export type ShareCardData = {
 export type CardProps = { data: ShareCardData; width: number; onPhotoLoaded?: (uri: string) => void };
 
 export const CARD_RATIO = 1.25;
-export const BRAND = 'Cruxlog'; // the app's name is not translated
+export const BRAND = 'CragNote'; // the app's name is not translated
 
 export const stars = (n: number | null) => (n ? '★'.repeat(n) : '');
 

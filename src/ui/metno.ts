@@ -6,7 +6,7 @@ import { dailyForecast, metCoord, type DayForecast, type MetResponse } from '../
 
 
 const URL = 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
-const USER_AGENT = 'Cruxlog/1.1 github.com/bartekt1/cruxlog';
+const USER_AGENT = 'CragNote/1.1 https://cragnote.app';
 const HOUR = 3_600_000;
 
 type Cached = { fetchedAt: number; expires: number; lastModified: string | null; data: MetResponse };
