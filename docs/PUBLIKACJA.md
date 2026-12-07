@@ -40,7 +40,7 @@ Stan: **w toku** (2026-11-19): konto Google Play **aktywne** (osobiste, nazwa de
 
 ### Otwarte pytania
 
-- ~~E-mail kontaktowy~~: kontakt@cragnote.app (wcześniej cruxlogger@gmail.com).
+- ~~E-mail kontaktowy~~: cruxlogger@gmail.com.
 - ~~Nazwa w sklepie~~: „CragNote – dziennik wspinacza” / „CragNote – climbing logbook” (do grudnia 2026: Cruxlog) (limit 30 znaków).
 - ~~Administrator danych w polityce~~: Bartosz Tyczyński (wpisane 19.11.2026).
 

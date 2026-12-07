@@ -470,7 +470,7 @@ Install the CragNote build over the installed Cruxlog (same Google Play app, no 
 4. Share a day card, the season stats and the goals card: the small app name on the card and in the shared text is "CragNote".
 5. Settings › Logbook to Excel: the file is named cragnote-logbook (PL: cragnote-dziennik). Import help › send the template: cragnote-template (PL: cragnote-wzor).
 6. Settings › Backup › restore an older backup made by Cruxlog: it restores (the backup format did not change).
-7. Settings › Shared crag base: the contact address is kontakt@cragnote.app. Send a test email to it: it arrives in the owner's mailbox.
+7. Settings › Shared crag base: the contact address is still cruxlogger@gmail.com.
 8. Crag screen › Weather: the forecast still loads.
 
 ## 7. Robustness
