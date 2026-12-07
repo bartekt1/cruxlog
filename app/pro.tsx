@@ -11,7 +11,7 @@ import { PRO_VISIBLE } from '../src/pro';
 
 const ITEMS = ['stats', 'years', 'trips', 'topoMap', 'cards'] as const;
 
-/** What Cruxlog Pro adds. In this build it is not available yet: the screen only tells what is coming. */
+/** What CragNote Pro adds. In this build it is not available yet: the screen only tells what is coming. */
 export default function ProScreen() {
   const th = useTheme();
   const { t } = useTranslation();

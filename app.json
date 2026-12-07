@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Cruxlog",
+    "name": "CragNote",
     "slug": "cruxlog",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -35,14 +35,14 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Cruxlog uses your location to show it on the map and suggest nearby crags. It never leaves your device."
+          "locationWhenInUsePermission": "CragNote uses your location to show it on the map and suggest nearby crags. It never leaves your device."
         }
       ],
       "@maplibre/maplibre-react-native",
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Cruxlog uses the camera only when you take a photo of a wall or an ascent. The photo stays in the app.",
+          "cameraPermission": "CragNote uses the camera only when you take a photo of a wall or an ascent. The photo stays in the app.",
           "microphonePermission": false
         }
       ],

@@ -9,6 +9,7 @@ import { activityByDay, ascentYears, pyramid, pyramidTop, topByDays, yearCalenda
 import { Button, Chip, ChipRow, Field, Label } from '../../src/ui/kit';
 import { toStat } from '../../src/ui/progress';
 import { SwitchRow } from '../../src/ui/rows';
+import { BRAND } from '../../src/ui/cardParts';
 import { useSettings } from '../../src/ui/settingsStore';
 import { shareCardImage } from '../../src/ui/shareImage';
 import { STATS_CARD_RATIO, StatsCard, type CardPalette, type StatsCardData } from '../../src/ui/StatsCard';
@@ -62,7 +63,7 @@ export default function StatsShare() {
     const body = [
       `${card.tag} ${year}`,
       card.stats.map((s) => `${s.label}: ${s.value}`).join(' · '),
-      ...lines, card.message, 'Cruxlog',
+      ...lines, card.message, BRAND,
     ].filter(Boolean).join('\n');
     try { await Share.share({ message: body }); } catch { Alert.alert(t('share.title'), t('share.failed')); }
   };

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Cruxlog: climbing logbook and crag guide. Expo SDK 58, React Native, TypeScript, expo-router, expo-sqlite, Zustand, i18next.
+CragNote (formerly Cruxlog; package `app.cruxlog`, backup marker `cruxlog` and repo names stay): climbing logbook and crag guide. Expo SDK 58, React Native, TypeScript, expo-router, expo-sqlite, Zustand, i18next.
 
 - **Current status, decisions and plans live in the private repo `bartekt1/cruxlog-pro`** (`docs/STAN_I_DECYZJE.md`). If that repo is attached to the session, read `docs/STAN_I_DECYZJE.md` first. If it is not, tell the owner to attach it. Never copy its content into this public repo.
 

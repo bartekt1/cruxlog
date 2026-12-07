@@ -1,9 +1,9 @@
 # Google Play – ściąga do konsoli
 
-Wszystko, co trzeba wpisać w Google Play Console dla Cruxlog. Plan całości i część techniczna: `docs/PUBLIKACJA.md`.
+Wszystko, co trzeba wpisać w Google Play Console dla CragNote. Plan całości i część techniczna: `docs/PUBLIKACJA.md`.
 
 **Adresy i dane:**
-- Polityka prywatności: https://bartekt1.github.io/cruxlog/privacy.html. Plik to `docs/privacy.html`, publikowany przez GitHub Pages.
+- Polityka prywatności: https://bartekt1.github.io/cragnote/privacy.html (od wydania CragNote, repo `bartekt1/cragnote`; wcześniej https://bartekt1.github.io/cruxlog/privacy.html). Plik źródłowy to `docs/privacy.html`.
 - E-mail kontaktowy: cruxlogger@gmail.com.
 - Grafiki: `docs/sklep/`.
 
@@ -11,7 +11,7 @@ Wszystko, co trzeba wpisać w Google Play Console dla Cruxlog. Plan całości i 
 
 | Pole | Wartość |
 |---|---|
-| Nazwa aplikacji | Cruxlog – dziennik wspinacza |
+| Nazwa aplikacji | CragNote – dziennik wspinacza |
 | Język domyślny | polski (pl-PL) |
 | Aplikacja czy gra | Aplikacja |
 | Bezpłatna czy płatna | Bezpłatna. Uwaga: aplikacji bezpłatnej nie da się później zmienić na płatną. Zakupy w aplikacji można dodać zawsze. |
@@ -23,7 +23,7 @@ Tłumaczenie: dodaj angielski (en-US) w **Wpis w sklepie › Zarządzaj tłumacz
 
 ### Polski
 
-**Nazwa** (max 30 znaków): `Cruxlog – dziennik wspinacza`
+**Nazwa** (max 30 znaków): `CragNote – dziennik wspinacza`
 
 **Krótki opis** (max 80 znaków):
 ```
@@ -32,7 +32,7 @@ Dziennik przejść, skały, topo i mapa w telefonie. Bez konta i bez reklam.
 
 **Pełny opis** (max 4000 znaków):
 ```
-Cruxlog to dziennik wspinaczkowy i przewodnik po skałach, który mieści się w kieszeni uprzęży.
+CragNote to dziennik wspinaczkowy i przewodnik po skałach, który mieści się w kieszeni uprzęży.
 
 DZIENNIK PRZEJŚĆ
 • Zapisz przejście w kilka sekund: droga, data, styl (OS, flash, RP, PP, TR, próba), podejścia, ocena i partner.
@@ -70,7 +70,7 @@ Wycena w skalach: krakowskiej (VI.2+), UIAA i francuskiej.
 
 ### English (en-US)
 
-**Name**: `Cruxlog – climbing logbook`
+**Name**: `CragNote – climbing logbook`
 
 **Short description**:
 ```
@@ -79,7 +79,7 @@ Log your climbs, browse crags, topos and the map. No account, no ads.
 
 **Full description**:
 ```
-Cruxlog is a climbing logbook and crag guide that fits in your harness pocket.
+CragNote is a climbing logbook and crag guide that fits in your harness pocket.
 
 LOGBOOK
 • Log an ascent in seconds: route, date, style (onsight, flash, redpoint, pinkpoint, top rope, attempt), attempts, rating and partner.
@@ -139,13 +139,13 @@ Proponowane zrzuty (kolejność = kolejność w sklepie):
 | Kategoria | Sport |
 | Tagi | wspinaczka, outdoor, sport (wybierz najbliższe z listy) |
 | E-mail | cruxlogger@gmail.com |
-| Strona WWW | opcjonalnie https://bartekt1.github.io/cruxlog/privacy.html albo puste |
+| Strona WWW | https://bartekt1.github.io/cragnote/ |
 | Telefon | puste (opcjonalne) |
 
 ## 3. Zawartość aplikacji (Polityka › Zawartość aplikacji)
 
 ### Polityka prywatności
-`https://bartekt1.github.io/cruxlog/privacy.html`
+`https://bartekt1.github.io/cragnote/privacy.html`
 
 ### Dostęp do aplikacji
 „Wszystkie funkcje są dostępne bez specjalnego dostępu” (brak logowania).
@@ -236,27 +236,39 @@ Wskazówka: testerzy z Twojego klubu albo grupy wspinaczkowej dadzą najlepsze u
 
 Polski:
 ```
-Pierwsza wersja Cruxloga w Google Play: dziennik przejść, skały i paczki skał, topo, mapa, cele i kopia zapasowa do Twojego folderu. Masz uwagi? Napisz: cruxlogger@gmail.com
+Pierwsza wersja CragNote w Google Play: dziennik przejść, skały i paczki skał, topo, mapa, cele i kopia zapasowa do Twojego folderu. Masz uwagi? Napisz: cruxlogger@gmail.com
 ```
 
 English:
 ```
-The first Cruxlog release on Google Play: ascent logbook, crags and crag packs, topos, map, goals and backup to a folder you choose. Feedback welcome: cruxlogger@gmail.com
+The first CragNote release on Google Play: ascent logbook, crags and crag packs, topos, map, goals and backup to a folder you choose. Feedback welcome: cruxlogger@gmail.com
+```
+
+### „Co nowego” dla pierwszej wersji z nową nazwą
+
+Polski:
+```
+Cruxlog to teraz CragNote. Zmieniła się tylko nazwa i ikona: Twoje przejścia, skały i kopie zapasowe zostają na miejscu, nic nie trzeba robić. Nowe: przewodnik na start i wczytywanie listy dróg z Excela. Uwagi: cruxlogger@gmail.com
+```
+
+English:
+```
+Cruxlog is now CragNote. Only the name and icon have changed: your ascents, crags and backups stay where they are, nothing to do. New: a getting-started guide and importing a route list from Excel. Feedback: cruxlogger@gmail.com
 ```
 
 ### Zaproszenie dla testerów (do wysłania mailem lub na grupę)
 
 ```
 Cześć!
-Szukam osób do przetestowania Cruxloga – mojej aplikacji na Androida do zapisywania przejść i przeglądania skał (dziennik, topo, mapa, paczki skał). Google wymaga, żeby przed publikacją co najmniej 12 osób testowało aplikację przez 14 dni.
+Szukam osób do przetestowania CragNote – mojej aplikacji na Androida do zapisywania przejść i przeglądania skał (dziennik, topo, mapa, paczki skał). Google wymaga, żeby przed publikacją co najmniej 12 osób testowało aplikację przez 14 dni.
 
 Co trzeba zrobić:
 1. Podaj mi adres e-mail konta Google, którego używasz w Sklepie Play.
-2. Gdy dostaniesz link, dołącz do testu i zainstaluj Cruxloga ze Sklepu Play.
+2. Gdy dostaniesz link, dołącz do testu i zainstaluj CragNote ze Sklepu Play.
 3. Nie odinstalowuj aplikacji przez 14 dni. Wystarczy, że zajrzysz do niej od czasu do czasu, a najlepiej zapiszesz kilka przejść.
 4. Uwagi, błędy i pomysły przesyłaj na cruxlogger@gmail.com albo do mnie (zrzut ekranu bardzo pomaga).
 
-Jeśli masz już Cruxloga z GitHuba: najpierw zrób kopię zapasową (Ustawienia › Kopia zapasowa), odinstaluj go, zainstaluj wersję ze Sklepu i przywróć kopię.
+Jeśli masz już CragNote z GitHuba: najpierw zrób kopię zapasową (Ustawienia › Kopia zapasowa), odinstaluj go, zainstaluj wersję ze Sklepu i przywróć kopię.
 
 Aplikacja nie wymaga konta, nie ma reklam, a Twoje przejścia zostają w telefonie.
 Dzięki!

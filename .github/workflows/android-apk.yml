@@ -68,5 +68,5 @@ jobs:
         run: |
           V="1.0.${GITHUB_RUN_NUMBER}"
           cp android/app/build/outputs/apk/release/app-release.apk "cruxlog-$V.apk"
-          gh release create "v$V" "cruxlog-$V.apk" --target "$GITHUB_SHA" --title "Cruxlog $V" \
+          gh release create "v$V" "cruxlog-$V.apk" --target "$GITHUB_SHA" --title "CragNote $V" \
             --notes "$(git log -1 --pretty=%s)" --latest

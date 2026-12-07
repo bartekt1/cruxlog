@@ -31,7 +31,7 @@ Stan: **w toku** (2026-11-19): konto Google Play **aktywne** (osobiste, nazwa de
 - Konto dewelopera Google Play: jednorazowo 25 USD, weryfikacja tożsamości (może trwać kilka dni).
 - Nowe konta prywatne: zamknięty test z **co najmniej 12 testerami przez 14 dni z rzędu** przed publikacją dla wszystkich (stan wiedzy z 2026 r. – sprawdzić aktualne liczby przy zakładaniu konta).
 - Formularze w konsoli (pomoc w `docs/GOOGLE_PLAY.md`).
-- Sprawdzić nazwę „Cruxlog” w sklepie i znakach towarowych.
+- Sprawdzić nazwę „CragNote” w sklepie i znakach towarowych (EUIPO, UPRP).
 - Przed publikacją: przejść testy z `docs/TESTING.md` (3g–6i) i dostępność (duża czcionka, TalkBack, tryb ciemny). Dane w paczkach muszą być własne (bez treści przepisanych z przewodników).
 
 ### Kolejność i czas
@@ -41,7 +41,7 @@ Stan: **w toku** (2026-11-19): konto Google Play **aktywne** (osobiste, nazwa de
 ### Otwarte pytania
 
 - ~~E-mail kontaktowy~~: cruxlogger@gmail.com.
-- ~~Nazwa w sklepie~~: „Cruxlog – dziennik wspinacza” / „Cruxlog – climbing logbook” (limit 30 znaków).
+- ~~Nazwa w sklepie~~: „CragNote – dziennik wspinacza” / „CragNote – climbing logbook” (do grudnia 2026: Cruxlog) (limit 30 znaków).
 - ~~Administrator danych w polityce~~: Bartosz Tyczyński (wpisane 19.11.2026).
 
 ## iPhone (iOS)

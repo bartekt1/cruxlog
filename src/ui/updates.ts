@@ -31,7 +31,7 @@ export async function fetchLatestRelease(): Promise<Release | null> {
   return parseRelease(await res.json());
 }
 
-/** Downloads the APK and opens Android's installer (it asks the user to confirm; the first time also to allow Cruxlog to install apps). */
+/** Downloads the APK and opens Android's installer (it asks the user to confirm; the first time also to allow CragNote to install apps). */
 export async function installRelease(r: Release): Promise<void> {
   if (Platform.OS !== 'android') return void Linking.openURL(r.apkUrl);
   ToastAndroid.show(i18n.t('updates.downloading'), ToastAndroid.LONG);

@@ -1,4 +1,4 @@
-# Cruxlog
+# CragNote (formerly Cruxlog)
 
 Climbing logbook and crag guide for Android (iOS later). React Native + Expo, local SQLite, no account and no backend.
 UI languages: Polish and English. Design document: `docs/design.html`.
@@ -31,7 +31,7 @@ The APK is built by GitHub Actions on every push (artifact `cruxlog-apk`).
 - Grades are stored as `grade_index` on a shared ladder plus the original label and system. Conversions are approximate.
 - User-created crags, sectors and routes are `source='user'`, `status='private'`. Proposing them to a shared catalog comes with the social features.
 - Crag packs: `src/domain/packs.ts` reads `index.json` of the `bartekt1/cruxlog-paczki` repository; each pack is a template CSV of one group of crags, installed with `installPack` (crags remember their `pack_id`), removed with `removePack`.
-- One import format: the Cruxlog template as CSV or Excel .xlsx (`docs/IMPORT.md`, `docs/cruxlog-wzor.csv`, `src/domain/xlsxRead.ts`), columns found by name in any order. The app also sends the template as .xlsx (`src/domain/importTemplate.ts`). Import ids are `imp:<kind>:<key>`, and rows taken over by name remember the file's key (`import_key`), so importing again updates instead of duplicating.
+- One import format: the CragNote template (formerly the Cruxlog template) as CSV or Excel .xlsx (`docs/IMPORT.md`, `docs/cruxlog-wzor.csv`, `src/domain/xlsxRead.ts`), columns found by name in any order. The app also sends the template as .xlsx (`src/domain/importTemplate.ts`). Import ids are `imp:<kind>:<key>`, and rows taken over by name remember the file's key (`import_key`), so importing again updates instead of duplicating.
 - Bundled or imported guidebook data must not copy protected text or topo drawings. Keep to facts: name, grade, length, location.
 - Crag positions record where they came from (`crag.pos_source`: user, file, approx). A file never overwrites a position the user set on the phone.
 - Photos are files `photos/<id>.jpg` in the app's folder plus a `photo` row (ascent, crag or sector). The app never reads or writes the gallery; picked photos are shrunk and stripped of location. Topo lines (`topo_line`) store points normalised to the photo (0..1).

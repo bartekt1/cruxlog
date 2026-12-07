@@ -9,6 +9,7 @@ import type { GoalKind } from '../../src/domain/forms';
 import { formatGrade } from '../../src/domain/grades';
 import { countGoalProgress, gradeGoalProgress, projectProgress, yearStats, type StatAscent } from '../../src/domain/stats';
 import { Button, Chip, ChipRow, EmptyState, Field, Label } from '../../src/ui/kit';
+import { BRAND } from '../../src/ui/cardParts';
 import { toStat } from '../../src/ui/progress';
 import { SwitchRow } from '../../src/ui/rows';
 import { useSettings } from '../../src/ui/settingsStore';
@@ -76,7 +77,7 @@ export default function GoalsShare() {
 
   const sendImage = async () => { setBusy(true); await shareCardImage(cardRef, STATS_CARD_RATIO); setBusy(false); };
   const sendText = async () => {
-    const body = [`${card.tag} ${year}`, ...items.map((g) => `• ${g.title}${g.label ? ` – ${g.label}` : ''}${g.reached ? ' ✓' : ''}`), card.message, 'Cruxlog'].filter(Boolean).join('\n');
+    const body = [`${card.tag} ${year}`, ...items.map((g) => `• ${g.title}${g.label ? ` – ${g.label}` : ''}${g.reached ? ' ✓' : ''}`), card.message, BRAND].filter(Boolean).join('\n');
     try { await Share.share({ message: body }); } catch { Alert.alert(t('share.title'), t('share.failed')); }
   };
 
